@@ -1,0 +1,38 @@
+name: Instagram daily post
+
+on:
+  schedule:
+    - cron: "0 12 * * *"   # 17:00 Tashkent (UTC+5)
+  workflow_dispatch: {}     # "Run workflow" button for a manual post
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ig-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Post one Reel per account
+        env:
+          IG_TOKEN_ANICOOK: ${{ secrets.IG_TOKEN_ANICOOK }}
+          IG_USER_ANICOOK: ${{ secrets.IG_USER_ANICOOK }}
+          IG_TOKEN_MAHALLA: ${{ secrets.IG_TOKEN_MAHALLA }}
+          IG_USER_MAHALLA: ${{ secrets.IG_USER_MAHALLA }}
+        run: python post.py
+      - name: Save queue changes
+        if: always()
+        run: |
+          git config user.name "ig-bot"
+          git config user.email "ig-bot@users.noreply.github.com"
+          git add -A queue posted
+          git diff --cached --quiet || git commit -m "posted $(date -u +%F)"
+          git push
