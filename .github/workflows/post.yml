@@ -2,7 +2,7 @@ name: Instagram daily post
 
 on:
   schedule:
-    - cron: "0 12 * * *"   # 17:00 Tashkent (UTC+5)
+    - cron: "0 14 * * *"   # 19:00 Tashkent (UTC+5)
   workflow_dispatch:        # "Run workflow" button for a manual post
     inputs:
       dry:
