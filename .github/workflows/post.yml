@@ -3,7 +3,12 @@ name: Instagram daily post
 on:
   schedule:
     - cron: "0 12 * * *"   # 17:00 Tashkent (UTC+5)
-  workflow_dispatch: {}     # "Run workflow" button for a manual post
+  workflow_dispatch:        # "Run workflow" button for a manual post
+    inputs:
+      dry:
+        description: "Test only (upload, do not publish)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -27,9 +32,9 @@ jobs:
           IG_USER_ANICOOK: ${{ secrets.IG_USER_ANICOOK }}
           IG_TOKEN_MAHALLA: ${{ secrets.IG_TOKEN_MAHALLA }}
           IG_USER_MAHALLA: ${{ secrets.IG_USER_MAHALLA }}
-        run: python post.py
+        run: python post.py ${{ inputs.dry && '--dry' || '' }}
       - name: Save queue changes
-        if: always()
+        if: ${{ always() && !inputs.dry }}
         run: |
           git config user.name "ig-bot"
           git config user.email "ig-bot@users.noreply.github.com"
