@@ -1,4 +1,4 @@
-﻿name: Instagram daily post
+name: Instagram daily post
 
 on:
   schedule:
@@ -39,6 +39,10 @@ jobs:
           IG_USER_MAHALLA: ${{ secrets.IG_USER_MAHALLA }}
           IG_TOKEN_FOOD: ${{ secrets.IG_TOKEN_FOOD }}
           IG_USER_FOOD: ${{ secrets.IG_USER_FOOD }}
+          FB_PAGE_ID_MAHALLA: ${{ secrets.FB_PAGE_ID_MAHALLA }}
+          FB_PAGE_TOKEN_MAHALLA: ${{ secrets.FB_PAGE_TOKEN_MAHALLA }}
+          FB_PAGE_ID_ANICOOK: ${{ secrets.FB_PAGE_ID_ANICOOK }}
+          FB_PAGE_TOKEN_ANICOOK: ${{ secrets.FB_PAGE_TOKEN_ANICOOK }}
         run: python post.py ${{ inputs.dry && '--dry' || '' }}
       - name: Save queue changes
         if: ${{ always() && !inputs.dry && steps.guard.outputs.skip != '1' }}

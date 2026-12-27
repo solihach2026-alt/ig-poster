@@ -128,6 +128,22 @@ def finish(user_id, token, cid, dry=False):
     return f"published {p['id']} {link}"
 
 
+def post_fb_reel(page_id, token, video: Path, caption: str):
+    """Same video as a Facebook Page Reel (hosted URL needed)."""
+    url = video_url_for(video)
+    if not url:
+        return "skipped (no public URL)"
+    g = "https://graph.facebook.com/v23.0"
+    vid = api("POST", f"{g}/{page_id}/video_reels", data={
+        "upload_phase": "start", "access_token": token})["video_id"]
+    api("POST", f"https://rupload.facebook.com/video-upload/v23.0/{vid}",
+        headers={"Authorization": f"OAuth {token}", "file_url": url})
+    api("POST", f"{g}/{page_id}/video_reels", data={
+        "upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
+        "description": caption, "access_token": token})
+    return f"fb reel {vid}"
+
+
 def run(only=None, dry=False):
     load_dotenv(ROOT / ".env")
     load_dotenv(ROOT.parent / ".env")
@@ -159,6 +175,14 @@ def run(only=None, dry=False):
             failed += 1
             continue
         print(f"[{acc}] {video.name}: {result}")
+        page, ptok = os.getenv(f"FB_PAGE_ID_{key}"), os.getenv(f"FB_PAGE_TOKEN_{key}")
+        if page and ptok and not dry:
+            try:
+                fb = post_fb_reel(page, ptok, video, caption)
+            except Exception as e:  # Facebook failure must not block Instagram
+                fb = f"fb FAILED: {e}"
+            print(f"[{acc}] facebook: {fb}")
+            result += f" | {fb}"
         if not dry:
             POSTED.mkdir(exist_ok=True)
             stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
