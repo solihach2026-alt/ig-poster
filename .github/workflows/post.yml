@@ -37,6 +37,8 @@ jobs:
           IG_USER_ANICOOK: ${{ secrets.IG_USER_ANICOOK }}
           IG_TOKEN_MAHALLA: ${{ secrets.IG_TOKEN_MAHALLA }}
           IG_USER_MAHALLA: ${{ secrets.IG_USER_MAHALLA }}
+          IG_TOKEN_FOOD: ${{ secrets.IG_TOKEN_FOOD }}
+          IG_USER_FOOD: ${{ secrets.IG_USER_FOOD }}
         run: python post.py ${{ inputs.dry && '--dry' || '' }}
       - name: Save queue changes
         if: ${{ always() && !inputs.dry && steps.guard.outputs.skip != '1' }}
