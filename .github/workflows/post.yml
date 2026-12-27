@@ -1,8 +1,8 @@
-name: Instagram daily post
+﻿name: Instagram daily post
 
 on:
   schedule:
-    - cron: "0 14 * * *"   # 19:00 Tashkent (UTC+5)
+    - cron: "0 12 * * *"   # 17:00 Tashkent (UTC+5)
   workflow_dispatch:        # "Run workflow" button for a manual post
     inputs:
       dry:
@@ -26,7 +26,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
+      - name: Skip if already posted today
+        id: guard
+        run: |
+          if git log -1 --format=%s | grep -q "posted $(date -u +%F)"; then echo skip=1 >> $GITHUB_OUTPUT; fi
       - name: Post one Reel per account
+        if: steps.guard.outputs.skip != '1'
         env:
           IG_TOKEN_ANICOOK: ${{ secrets.IG_TOKEN_ANICOOK }}
           IG_USER_ANICOOK: ${{ secrets.IG_USER_ANICOOK }}
@@ -34,7 +39,7 @@ jobs:
           IG_USER_MAHALLA: ${{ secrets.IG_USER_MAHALLA }}
         run: python post.py ${{ inputs.dry && '--dry' || '' }}
       - name: Save queue changes
-        if: ${{ always() && !inputs.dry }}
+        if: ${{ always() && !inputs.dry && steps.guard.outputs.skip != '1' }}
         run: |
           git config user.name "ig-bot"
           git config user.email "ig-bot@users.noreply.github.com"
