@@ -3,7 +3,7 @@ name: Instagram daily post
 on:
   schedule:
     - cron: "0 12 * * *"   # 17:00 Tashkent (UTC+5): every account
-    - cron: "0 15 * * *"   # 20:00 Tashkent: extra Ani Cook reel
+    - cron: "0 7 * * *"    # 12:00 Tashkent: extra Ani Cook reel (lunch peak)
   workflow_dispatch:        # "Run workflow" button for a manual post
     inputs:
       dry:
@@ -33,7 +33,7 @@ jobs:
         id: guard
         run: |
           case "${{ github.event.schedule }}" in
-            "0 15 * * *") slot=evening; args="--only anicook" ;;
+            "0 7 * * *") slot=noon; args="--only anicook" ;;
             "0 12 * * *") slot=main; args="" ;;
             *) slot=manual; args="" ;;
           esac
