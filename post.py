@@ -141,6 +141,14 @@ def post_fb_reel(page_id, token, video: Path, caption: str):
     api("POST", f"{g}/{page_id}/video_reels", data={
         "upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
         "description": caption, "access_token": token})
+    cover = video.with_suffix(".jpg")
+    if cover.exists():  # same custom preview as on Instagram
+        try:
+            with open(cover, "rb") as f:
+                api("POST", f"{g}/{vid}/thumbnails", files={"source": f},
+                    data={"is_preferred": "true", "access_token": token})
+        except RuntimeError as e:
+            print(f"  fb cover failed: {e}")
     return f"fb reel {vid}"
 
 
