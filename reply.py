@@ -31,6 +31,68 @@ FOOTER = {
 
 # Caption word -> message. First match wins.
 RECIPES = [
+    ("dolchin", """🍥 DOLCHINLI BULOCHKA (12 dona)
+
+Kerak:
+• 500 g un, 250 ml iliq sut, 1 ta tuxum
+• 10 g quruq xamirturush, 60 g shakar, 80 g sariyog', tuz
+• Ichiga: 100 g yumshoq sariyog', 120 g jigarrang shakar, 2 osh qoshiq dolchin
+• Krem: 100 g qaymoqli pishloq, 50 g shakar kukuni, 1 osh qoshiq sut
+
+Tayyorlash:
+1. Sut, xamirturush va shakarni aralashtirib 10 daqiqa qoldiring.
+2. Un, tuxum, tuz, eritilgan sariyog' qo'shib yumshoq xamir qoring. 1 soat iliq joyda oshiring.
+3. Xamirni to'rtburchak qilib yoying, sariyog' surting, shakar va dolchin seping.
+4. Rulet qilib o'rang, 12 bo'lakka kesib qolipga tering, yana 30 daqiqa oshiring.
+5. 180°C da 20–25 daqiqa pishiring.
+6. Issiqligida ustidan krem surting! 😍"""),
+    ("koreyscha", """🍗 KOREYSCHA QOVURILGAN TOVUQ (4 kishilik)
+
+Kerak:
+• 1 kg tovuq qanoti yoki soni
+• 1 ch.q. tuz, qalampir, 1 ch.q. maydalangan sarimsoq va zanjabil
+• 100 g kraxmal + 50 g un, 150 ml muzdek suv
+• Sous: 3 osh qoshiq ketchup, 2 osh qoshiq soya sousi, 3 osh qoshiq asal, 1 osh qoshiq achchiq qalampir pastasi (yoki chili), 3 bo'lak sarimsoq
+• Kunjut va ko'k piyoz
+
+Tayyorlash:
+1. Tovuqni tuz, qalampir, sarimsoq, zanjabil bilan 20 daqiqa marinadlang.
+2. Kraxmal, un va muzdek suvdan suyuq xamir qiling, tovuqni botiring.
+3. 170°C yog'da 8–10 daqiqa qovuring, chiqarib 5 daqiqa dam bering.
+4. Siri shu: 190°C da yana 2–3 daqiqa qovuring — shishadek qarsillaydi!
+5. Sous mahsulotlarini tovada 2 daqiqa qaynating, tovuqni aralashtiring.
+6. Ustiga kunjut va ko'k piyoz seping 🔥"""),
+    ("makaron", """🧀 PISHLOQLI MAKARON (4 kishilik)
+
+Kerak:
+• 300 g makaron (shoxcha yoki naycha)
+• 40 g sariyog', 2 osh qoshiq un, 500 ml sut
+• 250 g qattiq pishloq (cheddar yoki rossiyskiy), 100 g mozzarella
+• Tuz, qalampir, bir chimdim muskat yong'og'i
+
+Tayyorlash:
+1. Makaronni tuzli suvda deyarli pishguncha qaynatib, suzib oling.
+2. Kastryulkada sariyog'ni eritib, unni qo'shib 1 daqiqa qovuring.
+3. Sutni asta quyib, to'xtovsiz aralashtiring — quyuq sous bo'ladi.
+4. Olovdan olib, pishloqni qo'shing, eriguncha aralashtiring. Tuz, qalampir, muskat.
+5. Makaronni sousga soling, qolipga o'tkazing, ustiga mozzarella seping.
+6. 200°C da 10 daqiqa, usti qizarguncha pishiring. Cho'zilib ketadi! 🤤"""),
+    ("shaurma", """🌯 TOVUQ SHAURMA (4 dona)
+
+Kerak:
+• 600 g tovuq filesi yoki soni
+• Marinad: 3 osh qoshiq qatiq, 1 osh qoshiq limon sharbati, 2 bo'lak sarimsoq, 1 ch.q. zira, 1 ch.q. paprika, ½ ch.q. zarchava, tuz, qalampir
+• 4 ta yupqa lavash
+• Bodring, pomidor, karam, piyoz
+• Sous: 4 osh qoshiq qatiq + 2 osh qoshiq mayonez + 1 bo'lak sarimsoq + ukrop
+
+Tayyorlash:
+1. Tovuqni marinadda kamida 1 soat (yaxshisi bir kecha) saqlang.
+2. Qizigan tovada har tomonini 5–6 daqiqadan qizartirib qovuring, yupqa to'g'rang.
+3. Sous mahsulotlarini aralashtiring.
+4. Lavashga sous surting, go'sht va sabzavotlarni tering.
+5. Mahkam o'rab, quruq tovada ikki tomonini 1 daqiqadan qizdiring.
+6. Ko'chadagidan ham mazali! 😉"""),
     ("birria", """🌮 BIRRIA TAKOS (4 kishilik)
 
 Kerak:

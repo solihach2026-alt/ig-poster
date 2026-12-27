@@ -2,7 +2,8 @@ name: Instagram daily post
 
 on:
   schedule:
-    - cron: "0 12 * * *"   # 17:00 Tashkent (UTC+5)
+    - cron: "0 12 * * *"   # 17:00 Tashkent (UTC+5): every account
+    - cron: "0 15 * * *"   # 20:00 Tashkent: extra Ani Cook reel
   workflow_dispatch:        # "Run workflow" button for a manual post
     inputs:
       dry:
@@ -22,14 +23,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install requests
-      - name: Skip if already posted today
+      - name: Pick slot / skip if this slot already posted today
         id: guard
         run: |
-          if git log -1 --format=%s | grep -q "posted $(date -u +%F)"; then echo skip=1 >> $GITHUB_OUTPUT; fi
+          case "${{ github.event.schedule }}" in
+            "0 15 * * *") slot=evening; args="--only anicook" ;;
+            "0 12 * * *") slot=main; args="" ;;
+            *) slot=manual; args="" ;;
+          esac
+          echo "slot=$slot" >> $GITHUB_OUTPUT; echo "args=$args" >> $GITHUB_OUTPUT
+          if [ "$slot" != manual ] && git log -10 --format=%s | grep -q "posted $(date -u +%F) $slot"; then echo skip=1 >> $GITHUB_OUTPUT; fi
       - name: Post one Reel per account
         if: steps.guard.outputs.skip != '1'
         env:
@@ -43,12 +52,12 @@ jobs:
           FB_PAGE_TOKEN_MAHALLA: ${{ secrets.FB_PAGE_TOKEN_MAHALLA }}
           FB_PAGE_ID_ANICOOK: ${{ secrets.FB_PAGE_ID_ANICOOK }}
           FB_PAGE_TOKEN_ANICOOK: ${{ secrets.FB_PAGE_TOKEN_ANICOOK }}
-        run: python post.py ${{ inputs.dry && '--dry' || '' }}
+        run: python post.py ${{ steps.guard.outputs.args }} ${{ inputs.dry && '--dry' || '' }}
       - name: Save queue changes
         if: ${{ always() && !inputs.dry && steps.guard.outputs.skip != '1' }}
         run: |
           git config user.name "ig-bot"
           git config user.email "ig-bot@users.noreply.github.com"
           git add -A queue posted
-          git diff --cached --quiet || git commit -m "posted $(date -u +%F)"
+          git diff --cached --quiet || git commit -m "posted $(date -u +%F) ${{ steps.guard.outputs.slot }}"
           git push
