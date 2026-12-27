@@ -66,9 +66,12 @@ def create_container(user_id, token, video: Path, caption: str):
     falls back to uploading the bytes."""
     url = video_url_for(video)
     if url:
-        return api("POST", f"{GRAPH}/{user_id}/media", data={
-            "media_type": "REELS", "video_url": url, "caption": caption,
-            "share_to_feed": "true", "access_token": token})["id"]
+        data = {"media_type": "REELS", "video_url": url, "caption": caption,
+                "share_to_feed": "true", "access_token": token}
+        cover = video.with_suffix(".jpg")
+        if cover.exists():  # custom preview picture
+            data["cover_url"] = url.rsplit("/", 1)[0] + "/" + cover.name
+        return api("POST", f"{GRAPH}/{user_id}/media", data=data)["id"]
     return upload_bytes(user_id, token, video, caption)
 
 
@@ -164,6 +167,8 @@ def run(only=None, dry=False):
             video.unlink()
             if cap_file.exists():
                 cap_file.unlink()
+            if video.with_suffix(".jpg").exists():
+                video.with_suffix(".jpg").unlink()
     return 1 if failed else 0
 
 
