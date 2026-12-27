@@ -134,6 +134,11 @@ Ya'ni asl ma'nosi: "Mehmonni ichkariga chaqir, eshikni ochiq qoldirma!" 😅""")
 Kechasi jimjitlikda hushtak ovozi juda uzoqqa eshitiladi. Qadimda bu qo'shnilarni, uxlab yotgan bolalarni uyg'otar, it va mollarni bezovta qilardi. Bundan tashqari, hushtak o'g'rilar bir-biriga belgi berish usuli ham bo'lgan.
 
 Shuning uchun "balo keladi" deyishgan. Asl ma'nosi: "Kechasi tinchlikni buzma!" 😳"""),
+    ("qarg", """🐦‍⬛ "QARG'A QAQILLASA, MEHMON KELADI" irimining siri
+
+Qarg'a juda ziyrak qush. Qishloqda daraxt tepasida o'tirib, yo'lda notanish odam yoki arava yaqinlashsa, birinchi bo'lib qaqillab xabar beradi. Shuning uchun qarg'a qaqillashi bilan ko'pincha rostdan ham mehmon kirib kelardi!
+
+Buvilarimiz buni yaxshilikka yo'yishgan: "Dasturxoningni tayyorla, choynakni qo'y — mehmon atoyi Xudo, u o'zi bilan baraka olib keladi" 🤲😊"""),
     ("non", """🍞 "NONNI TESKARI QO'YMA" irimining siri
 
 O'zbek xalqida non muqaddas, uni hurmat qilish odob hisoblanadi. Teskari qo'yilgan non dasturxonda yaxshi ko'rinmaydi, ustidagi naqsh va kunjutlar to'kilib ketadi.
