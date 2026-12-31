@@ -201,6 +201,16 @@ Shuning uchun "balo keladi" deyishgan. Asl ma'nosi: "Kechasi tinchlikni buzma!" 
 Qarg'a juda ziyrak qush. Qishloqda daraxt tepasida o'tirib, yo'lda notanish odam yoki arava yaqinlashsa, birinchi bo'lib qaqillab xabar beradi. Shuning uchun qarg'a qaqillashi bilan ko'pincha rostdan ham mehmon kirib kelardi!
 
 Buvilarimiz buni yaxshilikka yo'yishgan: "Dasturxoningni tayyorla, choynakni qo'y — mehmon atoyi Xudo, u o'zi bilan baraka olib keladi" 🤲😊"""),
+    ("choyni", """🍵 "CHOYNI TO'LDIRIB QUYMA" irimining siri
+
+Qadimda mezbon choyni oz-ozdan quyib, qayta-qayta to'ldirib turardi. Bu mehmonga: "O'tiring, suhbatimiz davom etsin" degani edi. To'la piyola esa "ichu, ketaver" ma'nosini bildirgan.
+
+Bundan tashqari, limmo-lim issiq choy qo'lni kuydiradi va dasturxonga to'kiladi. Asl ma'nosi: mehmonni hurmat qil, unga e'tibor ber 😊"""),
+    ("tuz", """🧂 "TUZ TO'KILSA, JANJAL BO'LADI" irimining siri
+
+Qadimda tuz juda qimmat bo'lgan, uni karvonlar uzoq yo'ldan olib kelardi. To'kilgan tuzni qaytarib yig'ib bo'lmasdi, shuning uchun tuz to'kkan kishi uydagilardan dakki eshitardi.
+
+Asl ma'nosi: ne'matni isrof qilma, tuzni hurmat qil! 😉"""),
     ("non", """🍞 "NONNI TESKARI QO'YMA" irimining siri
 
 O'zbek xalqida non muqaddas, uni hurmat qilish odob hisoblanadi. Teskari qo'yilgan non dasturxonda yaxshi ko'rinmaydi, ustidagi naqsh va kunjutlar to'kilib ketadi.
